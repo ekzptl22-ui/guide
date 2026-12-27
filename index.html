@@ -53,6 +53,8 @@
     .step-n  { @apply flex size-7 shrink-0 items-center justify-center rounded-full bg-forest text-sm font-semibold text-white; }
     .zoom    { @apply relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-line bg-sand; }
     .zoom-badge { @apply absolute right-2.5 bottom-2.5 flex items-center gap-1 rounded-full bg-forest/90 px-3 py-1.5 text-[0.8125rem] font-medium text-white; }
+    .nav-b   { @apply flex min-h-16 flex-auto cursor-pointer flex-col items-center justify-center gap-1 border-b-2 border-transparent text-xs font-medium tracking-tight whitespace-nowrap text-soft max-[359px]:text-[0.6875rem]; }
+    .nav-b[aria-current="true"] { @apply border-forest font-bold text-forest; }
   }
 </style>
 <style>
@@ -69,7 +71,7 @@
 </head>
 
 <body class="bg-cream font-sans text-ink antialiased">
-<div class="mx-auto min-h-dvh max-w-md pb-32">
+<div class="mx-auto min-h-dvh max-w-md pb-16">
 
   <!-- ===== 머리말 ===== -->
   <header class="px-6 pt-12 pb-8 text-center">
@@ -80,8 +82,18 @@
     <p class="mt-2 text-[0.9375rem] text-soft">머무시는 동안 필요한 내용을 모았습니다.</p>
   </header>
 
-  <!-- ===== 퀵 액션 바 (스크롤해도 상단 고정) ===== -->
-  <div class="sticky top-0 z-20 bg-cream/95 px-5 py-2.5 backdrop-blur">
+  <!-- ===== 카테고리 메뉴 (스크롤해도 상단 고정) ===== -->
+  <nav class="sticky top-0 z-20 flex border-y border-line bg-white px-1 pt-[env(safe-area-inset-top)]" aria-label="이용안내 카테고리">
+    <button type="button" data-tab="room" class="nav-b"><i data-lucide="bed-double" class="size-5.5"></i>객실안내</button>
+    <button type="button" data-tab="map" class="nav-b"><i data-lucide="map" class="size-5.5"></i>배치도</button>
+    <button type="button" data-tab="pool" class="nav-b"><i data-lucide="waves" class="size-5.5"></i>수영장·편의점</button>
+    <button type="button" data-tab="bbq" class="nav-b"><i data-lucide="flame" class="size-5.5"></i>BBQ존</button>
+    <button type="button" data-tab="rules" class="nav-b"><i data-lucide="shield-check" class="size-5.5"></i>이용수칙</button>
+    <button type="button" data-tab="checkout" class="nav-b"><i data-lucide="key-round" class="size-5.5"></i>퇴실·이벤트</button>
+  </nav>
+
+  <!-- ===== 퀵 액션 바 ===== -->
+  <div class="px-5 pt-5">
     <div class="grid grid-cols-[1fr_auto] gap-2">
       <!-- Wi-Fi 비밀번호를 바꿀 때: data-copy와 화면 글자 두 곳을 수정 -->
       <button type="button" id="wifi" data-copy="12345678" aria-label="Wi-Fi 비밀번호 12345678 복사"
@@ -123,7 +135,7 @@
     </dl>
   </section>
 
-  <main id="main" class="scroll-mt-16 px-5 pt-10">
+  <main id="main" class="min-h-[calc(100dvh-4rem)] scroll-mt-16 px-5 pt-10">
 
     <!-- ===== 탭 1. 객실안내 ===== -->
     <section data-panel="room" aria-labelledby="t-room">
@@ -257,24 +269,6 @@
         <div class="flex gap-3.5 py-5"><i data-lucide="store" class="ico"></i><div><h3 class="h-item">24시간 출입 가능</h3><p class="p-body mt-1">전화 인증 후 들어가실 수 있습니다.</p></div></div>
         <div class="flex gap-3.5 py-5"><i data-lucide="briefcase-medical" class="ico"></i><div><h3 class="h-item">비상구급함 비치</h3><p class="p-body mt-1">필요 시 사용하시고, 다른 투숙객을 위해 제자리에 놓아 주세요.</p></div></div>
       </div>
-
-      <h2 class="h-sec mt-12">필수 이용 수칙</h2>
-      <div class="panel mt-4 px-5">
-        <details class="acc" open><summary>산불 위험으로 전 구역 금연<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
-          <div class="p-body">지정 흡연 장소인 <strong class="font-semibold text-ink">빌라동 주차장</strong>에서만 흡연하실 수 있습니다.</div></details>
-        <details class="acc"><summary>실내외 고기 굽기·개인 화기 금지<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
-          <div class="p-body">쾌적한 환경을 위해 실내외 고기 굽기와 생선류 등 냄새가 심한 요리를 금지합니다. 개인 화기류도 사용하실 수 없습니다.</div></details>
-        <details class="acc"><summary>예약 인원 외 방문객·반려동물 출입 불가<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
-          <div class="p-body">예약된 인원 외 방문객과 반려동물은 출입하실 수 없습니다.</div></details>
-        <details class="acc"><summary>밤 10시 이후 소음 자제<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
-          <div class="p-body">매너타임은 오후 10시부터입니다. 다른 투숙객을 위해 지나친 소음은 자제해 주세요.</div></details>
-        <details class="acc"><summary>객실 비품 외부 반출 불가<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
-          <div class="p-body">수건을 포함한 객실 내 모든 비품은 밖으로 가져가실 수 없습니다. 훼손·분실·오염 시 배상 책임이 발생할 수 있습니다.</div></details>
-        <details class="acc"><summary>안전사고·귀중품 분실 안내<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
-          <div class="p-body">고객 부주의로 인한 안전사고와 귀중품 분실은 책임지지 않습니다.</div></details>
-        <details class="acc"><summary>벌레·해충 관련 양해 말씀<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
-          <div class="p-body">철저히 방역·소독하고 있으나, 지리적 특성상 벌레나 해충이 들어올 수 있습니다. 양해 부탁드립니다.</div></details>
-      </div>
     </section>
 
     <!-- ===== 탭 4. BBQ존 ===== -->
@@ -338,7 +332,28 @@
       </ul>
     </section>
 
-    <!-- ===== 탭 5. 퇴실·이벤트 ===== -->
+    <!-- ===== 탭 5. 이용수칙 ===== -->
+    <section data-panel="rules" hidden aria-labelledby="t-rules">
+      <h2 id="t-rules" class="h-sec">필수 이용 수칙</h2>
+      <div class="panel mt-4 px-5">
+        <details class="acc" open><summary>산불 위험으로 전 구역 금연<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
+          <div class="p-body">지정 흡연 장소인 <strong class="font-semibold text-ink">빌라동 주차장</strong>에서만 흡연하실 수 있습니다.</div></details>
+        <details class="acc"><summary>실내외 고기 굽기·개인 화기 금지<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
+          <div class="p-body">쾌적한 환경을 위해 실내외 고기 굽기와 생선류 등 냄새가 심한 요리를 금지합니다. 개인 화기류도 사용하실 수 없습니다.</div></details>
+        <details class="acc"><summary>예약 인원 외 방문객·반려동물 출입 불가<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
+          <div class="p-body">예약된 인원 외 방문객과 반려동물은 출입하실 수 없습니다.</div></details>
+        <details class="acc"><summary>밤 10시 이후 소음 자제<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
+          <div class="p-body">매너타임은 오후 10시부터입니다. 다른 투숙객을 위해 지나친 소음은 자제해 주세요.</div></details>
+        <details class="acc"><summary>객실 비품 외부 반출 불가<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
+          <div class="p-body">수건을 포함한 객실 내 모든 비품은 밖으로 가져가실 수 없습니다. 훼손·분실·오염 시 배상 책임이 발생할 수 있습니다.</div></details>
+        <details class="acc"><summary>안전사고·귀중품 분실 안내<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
+          <div class="p-body">고객 부주의로 인한 안전사고와 귀중품 분실은 책임지지 않습니다.</div></details>
+        <details class="acc"><summary>벌레·해충 관련 양해 말씀<i data-lucide="chevron-down" class="chev size-5 shrink-0 text-soft"></i></summary>
+          <div class="p-body">철저히 방역·소독하고 있으나, 지리적 특성상 벌레나 해충이 들어올 수 있습니다. 양해 부탁드립니다.</div></details>
+      </div>
+    </section>
+
+    <!-- ===== 탭 6. 퇴실·이벤트 ===== -->
     <section data-panel="checkout" hidden aria-labelledby="t-out">
       <div class="flex items-end justify-between gap-3">
         <h2 id="t-out" class="h-sec">퇴실 체크리스트</h2>
@@ -378,22 +393,7 @@
   </main>
 </div>
 
-<!-- ===== 하단 고정 카테고리 탭 ===== -->
-<nav class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom)]" aria-label="이용안내 카테고리">
-  <div class="mx-auto grid max-w-md grid-cols-[1fr_1fr_1.35fr_1fr_1.15fr]">
-    <button type="button" data-tab="room" class="nav-b"><i data-lucide="bed-double" class="size-5.5"></i>객실안내</button>
-    <button type="button" data-tab="map" class="nav-b"><i data-lucide="map" class="size-5.5"></i>배치도</button>
-    <button type="button" data-tab="pool" class="nav-b"><i data-lucide="waves" class="size-5.5"></i>수영장·편의점</button>
-    <button type="button" data-tab="bbq" class="nav-b"><i data-lucide="flame" class="size-5.5"></i>BBQ존</button>
-    <button type="button" data-tab="checkout" class="nav-b"><i data-lucide="key-round" class="size-5.5"></i>퇴실·이벤트</button>
-  </div>
-</nav>
-<style type="text/tailwindcss">
-  .nav-b { @apply flex min-h-16 cursor-pointer flex-col items-center justify-center gap-1 border-t-2 border-transparent text-xs max-[359px]:text-[0.6875rem] tracking-tight font-medium whitespace-nowrap text-soft; }
-  .nav-b[aria-current="true"] { @apply border-forest font-bold text-forest; }
-</style>
-
-<div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-24 left-1/2 z-40 -translate-x-1/2 rounded-full bg-ink px-5 py-3 text-[0.9375rem] font-medium whitespace-nowrap text-white"></div>
+<div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-8 left-1/2 z-40 -translate-x-1/2 rounded-full bg-ink px-5 py-3 text-[0.9375rem] font-medium whitespace-nowrap text-white"></div>
 
 <dialog id="viewer" aria-label="이미지 크게 보기" class="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0">
   <div class="flex h-full overflow-auto"><img alt="" class="m-auto w-[max(100vw,56rem)] max-w-none"></div>
@@ -432,8 +432,8 @@ document.addEventListener('DOMContentLoaded', function () {
     toast(ok ? 'Wi-Fi 비밀번호를 복사했습니다' : '비밀번호: ' + pw);
   });
 
-  /* 객실 타입 & 카테고리.  주소 뒤에 #villa, #montana, #map, #pool, #bbq, #checkout을 붙이면 해당 화면으로 열립니다 */
-  const ROOMS = ['villa', 'montana'], TABS = ['room', 'map', 'pool', 'bbq', 'checkout'];
+  /* 객실 타입 & 카테고리.  주소 뒤에 #villa, #montana, #map, #pool, #bbq, #rules, #checkout을 붙이면 해당 화면으로 열립니다 */
+  const ROOMS = ['villa', 'montana'], TABS = ['room', 'map', 'pool', 'bbq', 'rules', 'checkout'];
   function setRoom(r) {
     $$('[data-room]').forEach(el => el.hidden = el.dataset.room !== r);
     $$('[data-room-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.roomBtn === r));
