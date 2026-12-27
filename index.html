@@ -97,10 +97,9 @@
   <nav class="sticky top-0 z-20 flex border-y border-line bg-white px-1 pt-[env(safe-area-inset-top)]" aria-label="이용안내 카테고리">
     <button type="button" data-tab="room" class="nav-b"><i data-lucide="bed-double" class="size-5.5"></i>객실안내</button>
     <button type="button" data-tab="map" class="nav-b"><i data-lucide="map" class="size-5.5"></i>배치도</button>
-    <button type="button" data-tab="pool" class="nav-b"><i data-lucide="waves" class="size-5.5"></i>수영장·편의점</button>
-    <button type="button" data-tab="bbq" class="nav-b"><i data-lucide="flame" class="size-5.5"></i>BBQ존</button>
+    <button type="button" data-tab="facility" class="nav-b"><i data-lucide="waves" class="size-5.5"></i>부대시설</button>
     <button type="button" data-tab="rules" class="nav-b"><i data-lucide="shield-check" class="size-5.5"></i>이용수칙</button>
-    <button type="button" data-tab="checkout" class="nav-b"><i data-lucide="key-round" class="size-5.5"></i>퇴실·이벤트</button>
+    <button type="button" data-tab="event" class="nav-b"><i data-lucide="gift" class="size-5.5"></i>이벤트</button>
   </nav>
 
   <div id="content" class="min-h-[calc(100dvh-4rem)] scroll-mt-16">
@@ -182,7 +181,7 @@
               <li>뜨거운 물을 계속 튼 채로 이용하세요.</li>
             </ol>
           </div>
-          <p class="warn"><i data-lucide="ban" class="mt-0.5 size-4.5 shrink-0"></i>입욕제 사용 절대 금지</p>
+          <p class="warn"><i data-lucide="ban" class="mt-0.5 size-4.5 shrink-0"></i>입욕제는 사용이 어려우니 양해 부탁드립니다.</p>
         </div></article>
         <article class="flex gap-3.5 py-5"><i data-lucide="flame-kindling" class="ico"></i><div class="min-w-0 flex-1">
           <h3 class="h-item">에탄올 실내 불멍난로</h3>
@@ -236,6 +235,22 @@
           <p class="p-body mt-1.5">삼성TV플러스를 시청하실 수 있습니다. 별도 OTT는 제공되지 않습니다.</p>
         </div></article>
       </div>
+
+      <!-- 퇴실 체크리스트 -->
+      <div id="checkout" class="mt-12 flex scroll-mt-20 items-end justify-between gap-3">
+        <h2 id="t-out" class="h-sec">퇴실 체크리스트</h2>
+        <p class="pb-0.5 text-[0.9375rem] font-semibold text-forest" aria-live="polite"><span id="done">0</span> / 3</p>
+      </div>
+      <p class="mt-1 text-[0.9375rem]">체크아웃은 <strong class="font-semibold text-forest">오전 11시</strong>입니다.</p>
+      <div id="checks" class="panel mt-4 divide-y divide-line px-5">
+        <label class="flex cursor-pointer gap-3.5 py-5"><input type="checkbox" class="peer mt-0.5 size-6 shrink-0 accent-forest">
+          <span class="peer-checked:opacity-55"><span class="h-item block">식기류·주방도구 세척하기</span></span></label>
+        <label class="flex cursor-pointer gap-3.5 py-5"><input type="checkbox" class="peer mt-0.5 size-6 shrink-0 accent-forest">
+          <span class="peer-checked:opacity-55"><span class="h-item block">쓰레기 분리배출하기</span><span class="p-body mt-1 block">일반 / 재활용 / 음식물로 구분하여 무인편의점 앞에 배출해 주세요.</span></span></label>
+        <label class="flex cursor-pointer gap-3.5 py-5"><input type="checkbox" class="peer mt-0.5 size-6 shrink-0 accent-forest">
+          <span class="peer-checked:opacity-55"><span class="h-item block">카드키 반납하기</span><span class="p-body mt-1 block">리셉션(무인편의점) 데스크에 놓아 주세요.</span></span></label>
+      </div>
+      <p id="alldone" hidden class="mt-4 text-center font-serif text-lg font-bold text-forest">머물러 주셔서 감사합니다. 조심히 가세요.</p>
     </section>
 
     <!-- ===== 탭 2. 배치도 ===== -->
@@ -276,9 +291,19 @@
       </dl>
     </section>
 
-    <!-- ===== 탭 3. 수영장·편의점 ===== -->
-    <section data-panel="pool" hidden aria-labelledby="t-pool">
-      <h2 id="t-pool" class="h-sec">공용 야외수영장</h2>
+    <!-- ===== 탭 3. 부대시설 ===== -->
+    <section data-panel="facility" hidden aria-labelledby="t-fac">
+      <h2 id="t-fac" class="h-sec">부대시설</h2>
+      <p class="p-body mt-1">시설을 선택해 주세요.</p>
+      <div class="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-sand p-1" role="group" aria-label="시설 선택">
+        <button type="button" data-fac-btn="pool" class="min-h-12 cursor-pointer rounded-lg font-semibold text-soft aria-pressed:bg-forest aria-pressed:text-white">수영장</button>
+        <button type="button" data-fac-btn="bbq" class="min-h-12 cursor-pointer rounded-lg font-semibold text-soft aria-pressed:bg-forest aria-pressed:text-white">BBQ존</button>
+        <button type="button" data-fac-btn="store" class="min-h-12 cursor-pointer rounded-lg font-semibold text-soft aria-pressed:bg-forest aria-pressed:text-white">무인편의점</button>
+      </div>
+
+      <!-- 수영장 -->
+      <div data-fac="pool" class="mt-8">
+      <h3 id="t-pool" class="h-sec">공용 야외수영장</h3>
       <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 text-[0.9375rem]">
         <dt class="text-soft">운영기간</dt><dd class="font-semibold">4월 ~ 11월 중순 <span class="font-normal text-soft">(동절기 미운영)</span></dd>
         <dt class="text-soft">이용시간</dt><dd class="font-semibold">09:00 ~ 21:00</dd>
@@ -292,19 +317,13 @@
           <li class="flex gap-3"><i data-lucide="shopping-bag" class="ico"></i>사용한 물놀이 용품은 이용 후 정리하여 객실로 가져가 주세요.</li>
         </ul>
       </div>
-
-      <h2 class="h-sec mt-12">무인편의점 <span class="font-sans text-base font-medium text-soft">리셉션</span></h2>
-      <div class="panel mt-4 divide-y divide-line px-5">
-        <div class="flex gap-3.5 py-5"><i data-lucide="store" class="ico"></i><div><h3 class="h-item">24시간 출입 가능</h3><p class="p-body mt-1">전화 인증 후 들어가실 수 있습니다.</p></div></div>
-        <div class="flex gap-3.5 py-5"><i data-lucide="briefcase-medical" class="ico"></i><div><h3 class="h-item">비상구급함 비치</h3><p class="p-body mt-1">필요 시 사용하시고, 다른 투숙객을 위해 제자리에 놓아 주세요.</p></div></div>
       </div>
-    </section>
 
-    <!-- ===== 탭 4. BBQ존 ===== -->
-    <section data-panel="bbq" hidden aria-labelledby="t-bbq">
-      <h2 id="t-bbq" class="h-sec">BBQ존 이용안내</h2>
+      <!-- BBQ존 -->
+      <div data-fac="bbq" class="mt-8" hidden>
+      <h3 id="t-bbq" class="h-sec">BBQ존 이용안내</h3>
       <div class="panel mt-4 px-5 py-5">
-        <h3 class="h-item flex items-center gap-2.5"><i data-lucide="calendar-check" class="size-5 shrink-0 text-forest"></i>별도 예약 후 이용 가능</h3>
+        <h4 class="h-item flex items-center gap-2.5"><i data-lucide="calendar-check" class="size-5 shrink-0 text-forest"></i>별도 예약 후 이용 가능</h4>
         <p class="p-body mt-1.5">네이버에서 <strong class="font-semibold text-ink">‘살롱데몬타냐’</strong>를 검색해 예약해 주세요.</p>
         <a href="https://m.search.naver.com/search.naver?query=%EC%82%B4%EB%A1%B1%EB%8D%B0%EB%AA%AC%ED%83%80%EB%83%90" target="_blank" rel="noopener" class="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-forest font-semibold text-white active:opacity-80">BBQ 예약하기<i data-lucide="arrow-up-right" class="size-4.5"></i></a>
       </div>
@@ -314,7 +333,7 @@
         <p class="mt-3 border-t border-white/25 pt-3 text-[0.9375rem] leading-relaxed">산불예방관리 협조사항으로 시간 추가는 불가합니다. 이용시간을 꼭 지켜 주세요.</p>
       </div>
 
-      <h3 class="h-item mt-8">비치 용품 <span class="text-sm font-normal text-soft">캠핑박스 안에 있습니다</span></h3>
+      <h4 class="h-item mt-8">비치 용품 <span class="text-sm font-normal text-soft">캠핑박스 안에 있습니다</span></h4>
       <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 text-[0.9375rem]">
         <dt class="text-soft">조리도구</dt><dd>냄비, 국자, 가위, 집게</dd>
         <dt class="text-soft">일회용품</dt><dd>그릇, 접시, 종이컵 등</dd>
@@ -345,23 +364,33 @@
               <img src="" data-slot="heater" alt="난로의 불조절 레버 위치" class="h-full w-full object-contain">
               <span class="zoom-badge"><i data-lucide="maximize-2" class="size-3.5"></i>크게 보기</span>
             </button>
-            <h4 class="mt-5 font-semibold">화력 조절</h4>
+            <h5 class="mt-5 font-semibold">화력 조절</h5>
             <p class="p-body mt-1">불조절 레버를 돌려 조절합니다.</p>
-            <h4 class="mt-4 font-semibold">끄기</h4>
+            <h5 class="mt-4 font-semibold">끄기</h5>
             <p class="p-body mt-1">DOWN 방향으로 돌리다 멈추면, <strong class="font-semibold text-clay">빨간 버튼을 누른 상태로 한 번 더</strong> 돌리면 꺼집니다.</p>
             <p class="tip"><strong class="font-semibold text-forest">Tip.</strong> 끌 때 가스 냄새가 심하므로 퇴실 시에 꺼 주세요. 이용 중 더우면 텐트를 잠시 열어두시면 됩니다.</p>
           </div></details>
       </div>
 
-      <h3 class="h-sec mt-12">BBQ존 마무리</h3>
+      <h4 class="h-sec mt-12">BBQ존 마무리</h4>
       <ul class="panel mt-4 divide-y divide-line px-5 text-[0.9375rem] leading-relaxed">
         <li class="flex gap-3.5 py-4"><i data-lucide="flame" class="ico"></i>가스조절장치를 잠가 불을 끈 뒤 가스통을 분리하고, 난로도 꺼 주세요.</li>
         <li class="flex gap-3.5 py-4"><i data-lucide="trash-2" class="ico"></i>남은 음식물은 음식물통에, 쓰레기는 비닐봉투에 모아 테이블 위에 두세요.</li>
         <li class="flex gap-3.5 py-4"><i data-lucide="tent" class="ico"></i>나가실 때 텐트 지퍼(정면, 아래쪽)를 꼭 닫아 주세요.</li>
       </ul>
+      </div>
+
+      <!-- 무인편의점 -->
+      <div data-fac="store" class="mt-8" hidden>
+      <h3 class="h-sec">무인편의점 <span class="font-sans text-base font-medium text-soft">리셉션</span></h3>
+      <div class="panel mt-4 divide-y divide-line px-5">
+        <div class="flex gap-3.5 py-5"><i data-lucide="store" class="ico"></i><div><h4 class="h-item">24시간 출입 가능</h4><p class="p-body mt-1">전화 인증 후 들어가실 수 있습니다.</p></div></div>
+        <div class="flex gap-3.5 py-5"><i data-lucide="briefcase-medical" class="ico"></i><div><h4 class="h-item">비상구급함 비치</h4><p class="p-body mt-1">필요 시 사용하시고, 다른 투숙객을 위해 제자리에 놓아 주세요.</p></div></div>
+      </div>
+      </div>
     </section>
 
-    <!-- ===== 탭 5. 이용수칙 ===== -->
+    <!-- ===== 탭 4. 이용수칙 ===== -->
     <section data-panel="rules" hidden aria-labelledby="t-rules">
       <h2 id="t-rules" class="h-sec">필수 이용 수칙</h2>
       <div class="panel mt-4 px-5">
@@ -382,24 +411,9 @@
       </div>
     </section>
 
-    <!-- ===== 탭 6. 퇴실·이벤트 ===== -->
-    <section data-panel="checkout" hidden aria-labelledby="t-out">
-      <div class="flex items-end justify-between gap-3">
-        <h2 id="t-out" class="h-sec">퇴실 체크리스트</h2>
-        <p class="pb-0.5 text-[0.9375rem] font-semibold text-forest" aria-live="polite"><span id="done">0</span> / 3</p>
-      </div>
-      <p class="mt-1 text-[0.9375rem]">체크아웃은 <strong class="font-semibold text-forest">오전 11시</strong>입니다.</p>
-      <div id="checks" class="panel mt-4 divide-y divide-line px-5">
-        <label class="flex cursor-pointer gap-3.5 py-5"><input type="checkbox" class="peer mt-0.5 size-6 shrink-0 accent-forest">
-          <span class="peer-checked:opacity-55"><span class="h-item block">식기류·주방도구 세척하기</span></span></label>
-        <label class="flex cursor-pointer gap-3.5 py-5"><input type="checkbox" class="peer mt-0.5 size-6 shrink-0 accent-forest">
-          <span class="peer-checked:opacity-55"><span class="h-item block">쓰레기 분리배출하기</span><span class="p-body mt-1 block">일반 / 재활용 / 음식물로 구분하여 무인편의점 앞에 배출해 주세요.</span></span></label>
-        <label class="flex cursor-pointer gap-3.5 py-5"><input type="checkbox" class="peer mt-0.5 size-6 shrink-0 accent-forest">
-          <span class="peer-checked:opacity-55"><span class="h-item block">카드키 반납하기</span><span class="p-body mt-1 block">리셉션(무인편의점) 데스크에 놓아 주세요.</span></span></label>
-      </div>
-      <p id="alldone" hidden class="mt-4 text-center font-serif text-lg font-bold text-forest">머물러 주셔서 감사합니다. 조심히 가세요.</p>
-
-      <h2 class="h-sec mt-12">진행 중인 이벤트</h2>
+    <!-- ===== 탭 5. 이벤트 ===== -->
+    <section data-panel="event" hidden aria-labelledby="t-event">
+      <h2 id="t-event" class="h-sec">진행 중인 이벤트</h2>
       <article class="mt-4 rounded-2xl bg-forest p-6 text-white">
         <p class="flex items-center gap-2 text-[0.9375rem]"><span aria-hidden="true">☕</span>영수증 리뷰 이벤트</p>
         <h3 class="mt-2 font-serif text-[1.375rem] leading-snug font-bold">스타벅스 아메리카노<br>1잔 쿠폰 증정</h3>
@@ -467,12 +481,16 @@ document.addEventListener('DOMContentLoaded', function () {
     toast(ok ? 'Wi-Fi 비밀번호를 복사했습니다' : '비밀번호: ' + pw);
   });
 
-  /* 객실 타입 & 카테고리.  주소 뒤에 #villa, #montana, #map, #pool, #bbq, #rules, #checkout을 붙이면 해당 화면으로 열립니다 */
-  const ROOMS = ['villa', 'montana'], TABS = ['room', 'map', 'pool', 'bbq', 'rules', 'checkout'];
+  /* 객실 타입 & 카테고리.  주소 뒤에 #villa, #montana, #map, #facility, #pool, #bbq, #store, #rules, #event, #checkout(퇴실 체크리스트)을 붙이면 해당 화면으로 열립니다 */
+  const ROOMS = ['villa', 'montana'], FACS = ['pool', 'bbq', 'store'], TABS = ['room', 'map', 'facility', 'rules', 'event'];
   function setRoom(r) {
     $$('[data-room]').forEach(el => el.hidden = el.dataset.room !== r);
     $$('[data-room-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.roomBtn === r));
     store.set('room', r);
+  }
+  function setFac(f) {
+    $$('[data-fac]').forEach(el => el.hidden = el.dataset.fac !== f);
+    $$('[data-fac-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.facBtn === f));
   }
   function setTab(t) {
     $$('[data-panel]').forEach(el => el.hidden = el.dataset.panel !== t);
@@ -520,14 +538,17 @@ document.addEventListener('DOMContentLoaded', function () {
   function fromHash() {
     const h = location.hash.slice(1);
     if (ROOMS.includes(h)) { setRoom(h); setTab('room'); }
+    else if (FACS.includes(h)) { setFac(h); setTab('facility'); $('#content').scrollIntoView(); }
+    else if (h === 'checkout') { setTab('room'); $('#checkout').scrollIntoView(); }
     else if (ROUTES[h]) { setRoom(h.split('-')[0]); setTab('map'); setRoute(h); $('#content').scrollIntoView(); }
     else if (TABS.includes(h)) { setTab(h); if (h !== 'room') $('#content').scrollIntoView(); }
   }
   const saved = store.get('room');
-  setRoom(ROOMS.includes(saved) ? saved : 'villa'); setTab('room'); fromHash();
+  setRoom(ROOMS.includes(saved) ? saved : 'villa'); setFac('pool'); setTab('room'); fromHash();
   addEventListener('hashchange', fromHash);
   $$('[data-room-btn]').forEach(b => b.addEventListener('click', () => { setRoom(b.dataset.roomBtn); setHash(b.dataset.roomBtn); }));
   const go = t => { setTab(t); setHash(t); $('#content').scrollIntoView(); };
+  $$('[data-fac-btn]').forEach(b => b.addEventListener('click', () => { setFac(b.dataset.facBtn); setHash(b.dataset.facBtn); }));
   $$('[data-tab]').forEach(b => b.addEventListener('click', () => go(b.dataset.tab)));
   $$('[data-goto]').forEach(b => b.addEventListener('click', () => go(b.dataset.goto)));
 
